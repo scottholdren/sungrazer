@@ -43,6 +43,11 @@ NEWS_H = 3  # "new object" events only for tracks that began within this many ho
 # Alert tiers, from the operating-point tables of 2026-10-26 (results/STATUS.md): (min hits, min best sigma).
 # alert: Oct 17-24 precision 0.60, 3/5 comets, median real lead -3.6 h; watch: July 7/8 comets at ~+0.2 h.
 TIERS = {"alert": (4, 15.0), "watch": (5, 10.0)}
+# A second way to the alert tier: PERSIST_HITS hits within PERSIST_FRAMES frames with a median of PERSIST_SIGMA.
+# Real comets sit at 8-14 sigma for hours before 15 (2026-11-26..28 on CCOR-2). Scored on every followed object of
+# 11-01..12-02: 25 of 32 reported comets alerted (22), 13 before the hunter (10), median lead -0.8 h (+1.1 h),
+# 11 unreported objects alerting (9) (results/live/2026-12-02-review-and-alert-rules.md).
+PERSIST_HITS, PERSIST_FRAMES, PERSIST_SIGMA = 8, 10, 9.0
 # The steady tier, below watch: STEADY_HITS hits in consecutive frames at any brightness, first
 # hit at least STEADY_R px from the Sun. Faint comets (peak 8-9 sigma) never reach the brightness
 # tiers; they reveal themselves by persisting, and every real one so far started >= 560 px out
@@ -270,6 +275,8 @@ class Watcher:
                 continue
             twin = _twin_elsewhere(self.camera, d, state)
             done = [k for k in ([p for p in d.get("pieces") or []] + ([twin["id"]] if twin else [])) if notify.already_posted(k) or notify.already_posted(k, "ntfy")]
+            done += [o["id"] for o in _recent_alerted(self.camera, state)
+                     if o["id"] != tid and o["id"] not in done and _same_object(o, d)]
             if done:  # one alert per object: a piece of it, or its track on the other camera, has had it
                 notify.mark_sent(tid)
                 self.activity.event(f"{event} for {tid} not sent: same object as {', '.join(done)}, already alerted", kind="info", track=tid)
@@ -667,6 +674,23 @@ def build_state(camera: str, tracks: list[dict], open_chains: list[Track], metas
 ENDED_S = 2.5 * 3600  # no hit for this long (the tracker's two hours of patience, and the feed's lag): the track has ended
 
 
+def _recent_alerted(camera: str, state: dict) -> list[dict]:
+    """This camera's tracks of the last day that have had an alert, from the state and the archive:
+    a later piece of the same object must not alert again (2026-12-01: two pieces sharing one frame
+    each sent one, with a hunter's package)."""
+    from . import notify
+
+    seen = {d["id"]: d for d in state["tracks"] if d.get("tier") != "missed"}
+    root = live_dir(camera) / "archive"
+    for p in root.glob("*/*.json") if root.exists() else ():
+        if time.time() - p.stat().st_mtime <= 24 * 3600 and p.stem not in seen:
+            try:
+                seen[p.stem] = json.loads(p.read_text())
+            except ValueError:
+                pass
+    return [d for d in seen.values() if notify.already_posted(d["id"]) or notify.already_posted(d["id"], "ntfy")]
+
+
 def _twin_elsewhere(camera: str, d: dict, state: dict) -> dict | None:
     """The other CCOR camera's track of the same object (`_link_cameras`, on copies of
     the two states), or None."""
@@ -816,6 +840,11 @@ def missed_reports(camera: str, reports: list[score.Truth], following: list[dict
                f"never made a track here: {sum(s >= M.MOVER_PEAK for s in sigs)} of {len(sigs)} frames reach "
                f"{M.MOVER_PEAK:g}σ at its position, brightest {max(sigs):.0f}σ")
         row = con.execute("SELECT comet_group FROM reports WHERE report_id=?", (rid,)).fetchone()
+        # the card's id from the report's own first position, which does not move as the window slides
+        # (from the first backfilled frame, one report left up to 34 cards, 2026-11-29)
+        t_first = float(r.times.min())
+        p_first = r.position(t_first)
+        d["id"] = f"{datetime.fromtimestamp(t_first, timezone.utc):%Y%m%dT%H%M}_{p_first[0]:.0f}_{p_first[1]:.0f}"
         d.update(tier="missed", tier_at=None, alert_at=None, following_at=None, live=False,
                  missed={"why": why, "group": r.group or (row["comet_group"] if row else None),
                          "rejected_id": rej_id})
@@ -971,7 +1000,9 @@ def _track_summary(t: dict, reports: list[score.Truth], lat_s: float, con, camer
         at = _steady_at(hits, t.get("sun_xy"), camera)
         if at is not None:
             tier, tier_at = "steady", at
-    alert_at = _fires_at(hits, *TIERS["alert"])
+    alert_at = _alert_at(hits)
+    if alert_at is not None and (tier != "alert" or _ts(alert_at) < _ts(tier_at)):
+        tier, tier_at = "alert", alert_at
     if t.get("other"):  # an obvious mover off the Kreutz lane: its own tier, from the hit that made it one, and no alert
         found = hits[min(M.MOVER_HITS, len(hits)) - 1]["frame_time"]
         tier, tier_at, alert_at = "other", found, None
@@ -1025,6 +1056,22 @@ def _steady_at(hits: list[dict], sun_xy, camera: str = "ccor1") -> str | None:
         if run >= STEADY_HITS:
             return b["frame_time"]
     return None
+
+
+def _persists_at(hits: list[dict], n: int = PERSIST_HITS, frames: int = PERSIST_FRAMES,
+                 s: float = PERSIST_SIGMA) -> str | None:
+    """Frame time of the first hit closing a run of n hits within `frames` frames whose median is >= s."""
+    tt = [_ts(h["frame_time"]) for h in hits]
+    for i in range(n - 1, len(hits)):
+        if (tt[i] - tt[i - n + 1]) / 900 <= frames - 1 + 0.01 and np.median([h["sig"] for h in hits[i - n + 1:i + 1]]) >= s:
+            return hits[i]["frame_time"]
+    return None
+
+
+def _alert_at(hits: list[dict]) -> str | None:
+    """When a track reached the alert tier: 4 hits and 15 sigma, or a persistent run (_persists_at)."""
+    times = [t for t in (_fires_at(hits, *TIERS["alert"]), _persists_at(hits)) if t is not None]
+    return min(times, key=_ts) if times else None
 
 
 def _fires_at(hits: list[dict], k: int, s: float) -> str | None:

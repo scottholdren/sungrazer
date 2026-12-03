@@ -100,7 +100,12 @@ hits converted through both WCS land on the other camera's track). The page poll
 Alert tiers (`live.TIERS`, chosen from real-time operating-point tables in
 `results/STATUS.md`): **alert** = 4 hits and best significance ≥ 15σ
 (Oct 17–24 2026: precision 0.60, 3 of 5 comets, median real lead −3.6 h);
-**watch** = 5 hits and ≥ 10σ. The dashboard sorts alerts first; the activity
+**watch** = 5 hits and ≥ 10σ. Alert is also reached by **persistence**: 8 hits within 10 frames
+with a median of 9σ (`live.PERSIST_*`), because real comets sit at 8 to 14σ
+for hours before 15σ. Scored on every followed object of 2026-11-01..12-02 it
+alerted 25 of 32 reported comets (22), 13 before the hunter (10), median lead
+-0.8 h (+1.1 h), for 11 unreported objects alerting (9); a persistent track is
+also followed through two hours without a hit, like an alert-grade one. The dashboard sorts alerts first; the activity
 feed logs ALERT events. Alerts off the machine (`notify.py`): every object
 that first reaches the alert tier is sent once per channel, with its contact
 sheet, to whichever of these is configured by a one-line file in

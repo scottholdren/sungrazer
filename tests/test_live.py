@@ -199,8 +199,16 @@ def test_tiers_fire_in_real_time_order():
     del gappy["hits"][3]  # a missed frame breaks the run; it restarts after the gap (five more needed)
     g = live._track_summary(gappy, [], 0.0, con)
     assert g["tier"] == "steady" and g["tier_at"] == gappy["hits"][-1]["frame_time"]
-    bright = live._track_summary(_track(t0, 8, x0=1600, sig=12.0), [], 0.0, con)
+    bright = live._track_summary(_track(t0, 7, x0=1600, sig=12.0), [], 0.0, con)
     assert bright["tier"] == "watch"  # the brightness tiers win when they fire
+    # persistence: 8 hits within 10 frames at a median of 9 sigma is an alert, never 15 needed
+    steady = live._track_summary(_track(t0, 8, x0=1600, sig=12.0), [], 0.0, con)
+    assert steady["tier"] == "alert" and steady["tier_at"] == steady["alert_at"] == steady["hits"][7]["t"]
+    assert live._track_summary(_track(t0, 8, x0=1600, sig=8.5), [], 0.0, con)["tier"] == "steady"  # median 8.5: not yet
+    holey = _track(t0, 11, sig=10.0)
+    for k in (8, 5, 2):
+        del holey["hits"][k]  # frames 0 1 3 4 6 7 9 10: 8 hits over 11 frames, too spread out
+    assert live._alert_at(holey["hits"]) is None
 
 
 def test_discord_post_once_with_sheet(tmp_path, monkeypatch):
@@ -887,3 +895,41 @@ def test_no_alert_for_an_object_already_reported(tmp_path, monkeypatch):
         w.pending_posts = [(e["id"], "alert")]
         w._post_alerts({"tracks": [e], "label": "CCOR-1"}, tmp_path)
         assert not sent and notify.already_posted(e["id"]) and not w.to_package  # no notice, no package
+
+
+
+def test_missed_card_keeps_one_id_as_the_window_slides(tmp_path, monkeypatch):
+    from kreutz.reports import db
+
+    t0, metas = _maps(tmp_path, monkeypatch, 14, lambda k: (1500 - 8.0 * k, 1300 - 4.0 * k, 4.5))
+    con = db.connect(":memory:")
+    con.execute("INSERT INTO reports (report_id, reporter, camera) VALUES (?, ?, ?)", ("report_x", "Soto Tamura", "ccor1"))
+    times = np.array([m.time for m in metas[3:6]])
+    truth = score.Truth("report_x", ["report_x"], t0 + timedelta(hours=2), times,
+                        np.array([1500 - 8.0 * k for k in (3, 4, 5)]), np.array([1300 - 4.0 * k for k in (3, 4, 5)]), "reported")
+    (a,) = live.missed_reports("ccor1", [truth], [], [], metas, range(14), 0.0, con)
+    (b,) = live.missed_reports("ccor1", [truth], [], [], metas[2:], range(12), 0.0, con)  # two frames later
+    assert a["id"] == b["id"] == f"{datetime.fromtimestamp(times[0], timezone.utc):%Y%m%dT%H%M}_1476_1288"
+
+
+def test_a_later_piece_of_an_alerted_object_does_not_alert_again(tmp_path, monkeypatch):
+    from kreutz import notify
+    from kreutz.reports import db
+
+    monkeypatch.setattr(notify.paths, "STATE_DIR", tmp_path)
+    monkeypatch.setattr(live.paths, "DATA", tmp_path)
+    con = db.connect(":memory:")
+    t0 = datetime(2026, 12, 1, 21, 0, 25, tzinfo=timezone.utc)
+    a = live._track_summary(_track(t0, 6, sig=17.0), [], 0.0, con)
+    b = live._track_summary(_track(t0 + timedelta(minutes=75), 4, x0=1500 - 8.0 * 5, y0=1200 - 3.0 * 5, sig=15.0), [], 0.0, con)
+    notify._mark_posted(a["id"])
+    sent = []
+    monkeypatch.setattr(notify, "post_alert", lambda *x, **k: sent.append(x) or True)
+    monkeypatch.setattr(notify, "configured", lambda: True)
+    monkeypatch.setattr(live, "_twin_elsewhere", lambda camera, d, state: None)
+    monkeypatch.setattr(live, "load_labels", lambda camera: {})
+    w = live.Watcher.__new__(live.Watcher)
+    w.camera, w.pending_posts, w.to_package = "ccor1", [(b["id"], "alert")], []
+    w.activity = type("A", (), {"event": lambda self, *x, **k: None})()
+    w._post_alerts({"tracks": [a, b], "label": "CCOR-2"}, tmp_path)
+    assert not sent and notify.already_posted(b["id"])

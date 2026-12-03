@@ -444,3 +444,15 @@ def test_pylon_rule_is_off_for_ccor2():
     assert C.rejection(-2.5, -5.5, hits[-1].x, hits[-1].y, None, sun, hits, None, 0.8, pylon=False) is None
     assert cameras.get("ccor1").pylon and not cameras.get("ccor2").pylon
     assert cameras.get("ccor2").peaks_outside_glare and not cameras.get("ccor1").peaks_outside_glare
+
+
+
+def test_a_persistent_track_is_followed_through_two_hours_without_a_hit():
+    # 8 hits at 10 sigma never reach 15, but persistence makes them alert grade: followed through a gap
+    tr = C.Tracker()
+    for k in range(8):
+        tr.update(k * 900.0, [_peak(k, 1700 - 7 * k, 1500 - 4 * k, -7, -4, sig=10.0)], DRIFT, SUN)
+    assert tr.active[0].sticky
+    for k in range(8, 14):
+        tr.update(k * 900.0, [], DRIFT, SUN)
+    assert len(tr.active) == 1 and not tr.done

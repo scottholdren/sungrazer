@@ -180,7 +180,7 @@ def status_changes(camera: str, d: dict) -> dict[str, list[str]]:
         at(hits[2]["frame_time"], "following")
     tiers = [(live._steady_at(hits, d.get("sun_xy"), camera), 1, "steady"),
              (live._fires_at(hits, *live.TIERS["watch"]), 2, "watch"),
-             (live._fires_at(hits, *live.TIERS["alert"]), 3, "ALERT")]
+             (live._alert_at(hits), 3, "ALERT")]
     best = 0
     for t in sorted({t for t, _, _ in tiers if t}):
         rank, name = max((r, n) for tt, r, n in tiers if tt == t)

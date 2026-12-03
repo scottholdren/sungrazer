@@ -43,7 +43,7 @@ import numpy as np
 from .stack import Peak
 from .velocity import FRAME_SECONDS
 
-VERSION = "c9"  # bump when linking or rejection rules change (the live watcher persists tracker state keyed on it)
+VERSION = "c10"  # bump when linking or rejection rules change (the live watcher persists tracker state keyed on it)
 MATCH_RADIUS = 6.0  # px, full resolution (half-res stacking + 0.5 px/frame velocity steps)
 MATCH_DV = 2.0  # px/frame
 MAX_MISSES = 2
@@ -189,7 +189,8 @@ class Tracker:
                 vx, vy = tr.velocity()
                 tr.rejected = rejection(vx, vy, tr.last.x, tr.last.y, star_drift, sun_xy, tr.hits, envelope,
                                         getattr(self, "scale", 1.0), getattr(self, "pylon", True))
-                if not tr.rejected and n >= STICKY_HITS and max(h.sig for h in tr.hits) >= STICKY_SIGMA:
+                if not tr.rejected and (n >= STICKY_HITS and max(h.sig for h in tr.hits) >= STICKY_SIGMA
+                                        or _persistent(tr.hits)):
                     tr.sticky = True
                 for k in (3, 4, 5):
                     if n >= k and k not in tr.reached:
@@ -258,6 +259,18 @@ class Tracker:
     def prune(self, before: float) -> None:
         """Forget finished tracks whose last hit is older than `before`."""
         self.done = [t for t in self.done if t.last.t >= before]
+
+
+PERSIST_HITS, PERSIST_FRAMES, PERSIST_SIGMA = 8, 10, 9.0  # the alert tier's persistence path (live.PERSIST_*)
+
+
+def _persistent(hits: list[Peak]) -> bool:
+    """The newest PERSIST_HITS hits fall within PERSIST_FRAMES frames and their median is >= PERSIST_SIGMA."""
+    if len(hits) < PERSIST_HITS:
+        return False
+    last = hits[-PERSIST_HITS:]
+    return ((last[-1].t - last[0].t) / FRAME_SECONDS <= PERSIST_FRAMES - 1 + 0.01
+            and float(np.median([h.sig for h in last])) >= PERSIST_SIGMA)
 
 
 def _interleaved(a: Track, b: Track, radius: float) -> bool:
