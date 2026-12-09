@@ -1,10 +1,10 @@
 # CCOR-2 candidate 20261209T1600_790_1894
 
-**8 frames, 2026-12-09 16:00 to 17:45 UTC, peak 13 sigma, steady.**
+**9 frames, 2026-12-09 16:00 to 18:00 UTC, peak 13 sigma, steady.**
 
 - Detected by the kreutz shift-and-stack search (8 frames stacked along the fitted motion); status candidate, alert tier since 17:45 UTC.
-- Motion (-1.9, -3.5) px per 15-min frame, 4.0 px/frame.
-- Last position 911 px from the Sun at position angle -105 deg, heading 43 deg off the Sun direction (the two Kreutz comets seen in CCOR-2 so far, 2026-11-02 and 11-07, arrived from the lower right, position angle -45 to -55 deg, heading within ~10 deg of the Sun).
+- Motion (-2.3, -4.4) px per 15-min frame, 5.0 px/frame.
+- Last position 900 px from the Sun at position angle -105 deg, heading 43 deg off the Sun direction (the two Kreutz comets seen in CCOR-2 so far, 2026-11-02 and 11-07, arrived from the lower right, position angle -45 to -55 deg, heading within ~10 deg of the Sun).
 - No CCOR-1 or CCOR-2 report matches it on the Sungrazer site.
 
 ## Movie
@@ -43,6 +43,7 @@ The last column is what the track became here on that frame: spark (two bright h
 | 2026-12-09 | 1715 | 790 | 1880 | 8.6 |  |
 | 2026-12-09 | 1730 | 778 | 1878 | 12.3 |  |
 | 2026-12-09 | 1745 | 776 | 1866 | 13.1 | ALERT |
+| 2026-12-09 | 1800 | 772 | 1854 | 10.9 |  |
 
 Form layout (HHMM x y):
 
@@ -55,6 +56,7 @@ Form layout (HHMM x y):
 1715 790 1880
 1730 778 1878
 1745 776 1866
+1800 772 1854
 ```
 
 ## Movie frames
@@ -63,17 +65,26 @@ Sigma inside the ring on the fitted position vs the brightest 0.1% of the whole 
 
 | frame | ring | tail | |
 |---|---|---|---|
-| 20261209T150014 | 4.1 | 8.5 |  |
-| 20261209T151514 | 5.5 | 8.5 |  |
-| 20261209T153014 | 7.0 | 8.6 |  |
-| 20261209T154514 | 9.0 | 9.0 |  |
-| 20261209T160014 | 6.9 | 8.3 | hit |
-| 20261209T161514 | 7.7 | 8.1 | hit |
-| 20261209T163014 | 7.6 | 8.6 | hit |
-| 20261209T164514 | 7.2 | 10.3 | hit |
-| 20261209T170014 | 8.4 | 12.2 | hit |
-| 20261209T171514 | 8.7 | 12.5 | hit |
-| 20261209T173014 | 7.5 | 11.6 | hit |
-| 20261209T174514 | 7.6 | 11.9 | hit |
+| 20261209T150014 | 3.6 | 8.3 |  |
+| 20261209T151514 | 5.3 | 7.8 |  |
+| 20261209T153014 | 7.1 | 7.5 |  |
+| 20261209T154514 | 5.9 | 7.2 |  |
+| 20261209T160014 | 7.2 | 7.4 | hit |
+| 20261209T161514 | 8.0 | 7.5 | hit |
+| 20261209T163014 | 8.6 | 7.6 | hit |
+| 20261209T164514 | 9.2 | 9.3 | hit |
+| 20261209T170014 | 8.7 | 11.1 | hit |
+| 20261209T171514 | 9.4 | 12.3 | hit |
+| 20261209T173014 | 8.1 | 11.6 | hit |
+| 20261209T174514 | 7.6 | 12.2 | hit |
+| 20261209T180014 | 7.5 | 11.5 | hit |
+| 20261209T181514 | 7.7 | 11.5 |  |
+| 20261209T183014 | 7.1 | 8.6 |  |
+| 20261209T184514 | 6.2 | 6.8 |  |
+| 20261209T190014 | 4.9 | 6.2 |  |
+| 20261209T191514 | 4.9 | 5.5 |  |
+| 20261209T193014 | 4.1 | 6.2 |  |
+| 20261209T194514 | 4.3 | 6.4 |  |
+| 20261209T200014 | 2.3 | 7.0 |  |
 
-*Written 2026-12-09 18:07 UTC.*
+*Written 2026-12-09 21:22 UTC.*
