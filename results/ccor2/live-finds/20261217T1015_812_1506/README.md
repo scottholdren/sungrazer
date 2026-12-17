@@ -1,11 +1,11 @@
 # CCOR-2 candidate 20261217T1015_812_1506
 
-**8 frames, 2026-12-17 10:15 to 12:00 UTC, peak 12 sigma, steady.**
+**9 frames, 2026-12-17 10:15 to 12:30 UTC, peak 12 sigma, steady.**
 
 - Detected by the kreutz shift-and-stack search (8 frames stacked along the fitted motion); status candidate, alert tier since 12:00 UTC.
-- Motion (+0.0, -4.5) px per 15-min frame, 4.5 px/frame.
-- Last position 526 px from the Sun at position angle -112 deg, heading 22 deg off the Sun direction (the two Kreutz comets seen in CCOR-2 so far, 2026-11-02 and 11-07, arrived from the lower right, position angle -45 to -55 deg, heading within ~10 deg of the Sun).
-- No CCOR-1 or CCOR-2 report matches it on the Sungrazer site.
+- Motion (-0.0, -4.7) px per 15-min frame, 4.7 px/frame.
+- Last position 515 px from the Sun at position angle -112 deg, heading 22 deg off the Sun direction (the two Kreutz comets seen in CCOR-2 so far, 2026-11-02 and 11-07, arrived from the lower right, position angle -45 to -55 deg, heading within ~10 deg of the Sun).
+- Matches Zesheng Yang's CCOR-2 report `report_zy_20261217091925` (posted 2026-12-17T14:19+00:00; our alert came 2.0 h before it; we were following it 3.2 h before the post).
 
 ## Movie
 
@@ -43,6 +43,7 @@ The last column is what the track became here on that frame: spark (two bright h
 | 2026-12-17 | 1130 | 812 | 1484 | 9.7 |  |
 | 2026-12-17 | 1145 | 812 | 1478 | 9.4 |  |
 | 2026-12-17 | 1200 | 812 | 1474 | 8.1 | ALERT |
+| 2026-12-17 | 1230 | 812 | 1462 | 8.6 |  |
 
 Form layout (HHMM x y):
 
@@ -55,6 +56,7 @@ Form layout (HHMM x y):
 1130 812 1484
 1145 812 1478
 1200 812 1474
+1230 812 1462
 ```
 
 ## Movie frames
@@ -63,17 +65,27 @@ Sigma inside the ring on the fitted position vs the brightest 0.1% of the whole 
 
 | frame | ring | tail | |
 |---|---|---|---|
-| 20261217T091514 | 8.6 | 6.1 |  |
-| 20261217T093014 | 7.2 | 6.0 |  |
-| 20261217T094514 | 8.4 | 6.0 |  |
-| 20261217T100014 | 7.5 | 5.9 |  |
-| 20261217T101514 | 10.5 | 6.0 | hit |
-| 20261217T103014 | 11.3 | 6.2 | hit |
-| 20261217T104514 | 12.4 | 6.1 | hit |
-| 20261217T110014 | 13.3 | 6.4 | hit |
-| 20261217T111514 | 13.2 | 5.9 | hit |
-| 20261217T113014 | 14.2 | 6.3 | hit |
-| 20261217T114514 | 13.1 | 5.5 | hit |
+| 20261217T091514 | 7.7 | 6.9 |  |
+| 20261217T093014 | 8.0 | 6.8 |  |
+| 20261217T094514 | 7.9 | 6.7 |  |
+| 20261217T100014 | 9.4 | 6.5 |  |
+| 20261217T101514 | 9.0 | 6.5 | hit |
+| 20261217T103014 | 10.0 | 6.1 | hit |
+| 20261217T104514 | 10.5 | 6.1 | hit |
+| 20261217T110014 | 11.8 | 6.0 | hit |
+| 20261217T111514 | 11.7 | 5.9 | hit |
+| 20261217T113014 | 12.4 | 5.8 | hit |
+| 20261217T114514 | 11.6 | 5.7 | hit |
 | 20261217T120014 | 11.9 | 5.6 | hit |
+| 20261217T121514 | 11.8 | 5.3 |  |
+| 20261217T123014 | 11.0 | 5.4 | hit |
+| 20261217T124514 | 9.5 | 5.3 |  |
+| 20261217T130014 | 8.6 | 5.4 |  |
+| 20261217T131514 | 7.6 | 5.4 |  |
+| 20261217T133014 | 6.7 | 5.4 |  |
+| 20261217T134514 | 7.7 | 6.0 |  |
+| 20261217T140014 | 8.1 | 6.7 |  |
+| 20261217T141514 | 8.2 | 6.8 |  |
+| 20261217T143014 | 11.6 | 6.9 |  |
 
-*Written 2026-12-17 12:23 UTC.*
+*Written 2026-12-17 15:15 UTC.*
