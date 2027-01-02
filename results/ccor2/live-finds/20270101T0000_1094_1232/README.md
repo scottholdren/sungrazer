@@ -1,10 +1,10 @@
 # CCOR-2 candidate 20270101T0000_1094_1232
 
-**4 frames, 2027-01-01 00:00 to 00:45 UTC, peak 18 sigma, steady.**
+**5 frames, 2027-01-01 00:00 to 01:00 UTC, peak 73 sigma, brightening.**
 
 - Detected by the kreutz shift-and-stack search (8 frames stacked along the fitted motion); status candidate, alert tier since 00:45 UTC.
-- Motion (-1.2, -2.4) px per 15-min frame, 2.7 px/frame.
-- Last position 255 px from the Sun at position angle -71 deg, heading 7 deg off the Sun direction (the two Kreutz comets seen in CCOR-2 so far, 2026-11-02 and 11-07, arrived from the lower right, position angle -45 to -55 deg, heading within ~10 deg of the Sun).
+- Motion (-6.8, -0.2) px per 15-min frame, 6.8 px/frame.
+- Last position 255 px from the Sun at position angle -77 deg, heading 76 deg off the Sun direction (the two Kreutz comets seen in CCOR-2 so far, 2026-11-02 and 11-07, arrived from the lower right, position angle -45 to -55 deg, heading within ~10 deg of the Sun).
 - No CCOR-1 or CCOR-2 report matches it on the Sungrazer site.
 
 ## Movie
@@ -39,6 +39,7 @@ The last column is what the track became here on that frame: spark (two bright h
 | 2027-01-01 | 0015 | 1094 | 1232 | 18.2 | spark |
 | 2027-01-01 | 0030 | 1094 | 1226 | 16.0 | following |
 | 2027-01-01 | 0045 | 1090 | 1226 | 15.9 | ALERT |
+| 2027-01-01 | 0100 | 1062 | 1234 | 73.4 |  |
 
 Form layout (HHMM x y):
 
@@ -47,6 +48,7 @@ Form layout (HHMM x y):
 0015 1094 1232
 0030 1094 1226
 0045 1090 1226
+0100 1062 1234
 ```
 
 ## Movie frames
@@ -55,13 +57,22 @@ Sigma inside the ring on the fitted position vs the brightest 0.1% of the whole 
 
 | frame | ring | tail | |
 |---|---|---|---|
-| 20261231T230014 | 5.3 | 45.5 |  |
-| 20261231T231514 | 10.3 | 56.1 |  |
-| 20261231T233014 | 14.5 | 58.5 |  |
-| 20261231T234514 | 17.4 | 60.8 |  |
-| 20270101T000013 | 19.6 | 55.4 | hit |
-| 20270101T001514 | 24.7 | 63.6 | hit |
-| 20270101T003014 | 23.8 | 45.2 | hit |
-| 20270101T004514 | 23.5 | 35.4 | hit |
+| 20261231T230014 | 2.7 | 20.7 |  |
+| 20261231T231514 | 2.0 | 19.2 |  |
+| 20261231T233014 | 2.5 | 13.7 |  |
+| 20261231T234514 | 8.0 | 16.6 |  |
+| 20270101T000013 | 8.3 | 13.7 | hit |
+| 20270101T001514 | 16.0 | 14.4 | hit |
+| 20270101T003014 | 16.2 | 14.9 | hit |
+| 20270101T004514 | 15.6 | 12.3 | hit |
+| 20270101T010014 | 49.4 | 31.3 | hit |
+| 20270101T011514 | 35.9 | 31.5 |  |
+| 20270101T013014 | 12.6 | 31.3 |  |
+| 20270101T014514 | 24.6 | 33.6 |  |
+| 20270101T020014 | 14.3 | 35.4 |  |
+| 20270101T021514 | -1.0 | 34.5 |  |
+| 20270101T023014 | 4.7 | 32.8 |  |
+| 20270101T024514 | 10.3 | 11.4 |  |
+| 20270101T030014 | 3.0 | 14.9 |  |
 
-*Written 2027-01-01 01:02 UTC.*
+*Written 2027-01-02 00:04 UTC.*
