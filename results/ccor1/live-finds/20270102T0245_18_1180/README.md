@@ -1,10 +1,10 @@
 # CCOR-1 candidate 20270102T0245_18_1180
 
-**5 frames, 2027-01-02 02:45 to 03:45 UTC, peak 31 sigma, steady.**
+**6 frames, 2027-01-02 02:45 to 04:00 UTC, peak 31 sigma, steady.**
 
 - Detected by the kreutz shift-and-stack search (8 frames stacked along the fitted motion); status candidate, alert tier since 03:30 UTC.
-- Motion (+1.8, -2.0) px per 15-min frame, 2.7 px/frame.
-- Last position 1006 px from the Sun at position angle -167 deg, heading 35 deg off the Sun direction (Kreutz comets in CCOR-1 arrive from the lower right, position angle -10 to -45 deg, and head within ~20 deg of the Sun).
+- Motion (+3.7, -1.9) px per 15-min frame, 4.2 px/frame.
+- Last position 984 px from the Sun at position angle -167 deg, heading 14 deg off the Sun direction (Kreutz comets in CCOR-1 arrive from the lower right, position angle -10 to -45 deg, and head within ~20 deg of the Sun).
 - No CCOR-1 or CCOR-2 report matches it on the Sungrazer site.
 
 ## Movie
@@ -40,6 +40,7 @@ The last column is what the track became here on that frame: spark (two bright h
 | 2027-01-02 | 0315 | 30 | 1176 | 30.7 | following |
 | 2027-01-02 | 0330 | 34 | 1172 | 30.4 | ALERT |
 | 2027-01-02 | 0345 | 22 | 1172 | 29.9 |  |
+| 2027-01-02 | 0400 | 44 | 1170 | 31.0 |  |
 
 Form layout (HHMM x y):
 
@@ -49,6 +50,7 @@ Form layout (HHMM x y):
 0315 30 1176
 0330 34 1172
 0345 22 1172
+0400 44 1170
 ```
 
 ## Movie frames
@@ -57,14 +59,23 @@ Sigma inside the ring on the fitted position vs the brightest 0.1% of the whole 
 
 | frame | ring | tail | |
 |---|---|---|---|
-| 20270102T014525 | 10.3 | 5.5 |  |
-| 20270102T020025 | 45.4 | 10.4 |  |
-| 20270102T021525 | 42.4 | 11.6 |  |
-| 20270102T023025 | 36.6 | 25.5 |  |
-| 20270102T024525 | 51.5 | 27.4 | hit |
-| 20270102T030025 | 51.4 | 27.7 | hit |
-| 20270102T031525 | 52.3 | 27.5 | hit |
-| 20270102T033025 | 50.8 | 27.3 | hit |
-| 20270102T034525 | 51.1 | 25.1 | hit |
+| 20270102T014525 | 9.9 | 5.9 |  |
+| 20270102T020025 | 41.9 | 6.9 |  |
+| 20270102T021525 | 36.6 | 6.5 |  |
+| 20270102T023025 | 33.2 | 19.5 |  |
+| 20270102T024525 | 55.8 | 22.8 | hit |
+| 20270102T030025 | 55.8 | 22.8 | hit |
+| 20270102T031525 | 57.0 | 23.2 | hit |
+| 20270102T033025 | 55.8 | 22.6 | hit |
+| 20270102T034525 | 55.8 | 23.0 | hit |
+| 20270102T040025 | 60.0 | 9.3 | hit |
+| 20270102T041525 | 63.7 | 17.2 |  |
+| 20270102T043025 | 35.3 | 8.2 |  |
+| 20270102T044525 | 4.7 | 8.3 |  |
+| 20270102T050025 | 5.2 | 9.7 |  |
+| 20270102T051525 | 4.9 | 11.2 |  |
+| 20270102T053025 | 5.3 | 10.3 |  |
+| 20270102T054525 | 3.1 | 12.0 |  |
+| 20270102T060025 | 4.4 | 11.3 |  |
 
-*Written 2027-01-02 04:05 UTC.*
+*Written 2027-01-02 06:35 UTC.*
